@@ -4,6 +4,7 @@
 * [Text suchen in Views und Stored Procedures](#textstorproc)
 * [Kriterien auf OUTER JOIN-Tabelle anwenden](#critoutjoin)
 * [Transaktionslog leeren](#translog)
+* [Get all fields from all tables](#allfieldsfromtables)
 
 ## Working with dates<a name="workwithdates"/>
 There is no TO_DATE() function in SQL Server. Equivalent functions are CAST() and CONVERT(). 
@@ -134,3 +135,23 @@ and t2.ID is null -- alles aus t1, wo keine übereinstimmenden in t2
 1. Recovery Mode auf Simple einstellen
 2. Tasks/Shrink/Files
 3. File type: Log / OK
+
+##Get all fields from all tables<a name="allfieldsfromtables"/>
+```sql
+SELECT [INFORMATION_SCHEMA].[COLUMNS].[TABLE_NAME]
+      ,[COLUMN_NAME]
+      ,[ORDINAL_POSITION]
+      ,[COLUMN_DEFAULT]
+      ,[IS_NULLABLE]
+      ,[DATA_TYPE]
+      ,[CHARACTER_MAXIMUM_LENGTH]
+      ,[CHARACTER_OCTET_LENGTH]
+      ,[NUMERIC_PRECISION]
+      ,[NUMERIC_PRECISION_RADIX]
+      ,[NUMERIC_SCALE]
+      ,[DATETIME_PRECISION]
+FROM [INFORMATION_SCHEMA].[COLUMNS]
+INNER JOIN [INFORMATION_SCHEMA].[TABLES] ON [INFORMATION_SCHEMA].[COLUMNS].[TABLE_NAME] = [INFORMATION_SCHEMA].[TABLES].[TABLE_NAME]
+WHERE TABLE_TYPE='BASE TABLE'
+ORDER BY [INFORMATION_SCHEMA].[COLUMNS].[TABLE_NAME], COLUMN_NAME
+```
