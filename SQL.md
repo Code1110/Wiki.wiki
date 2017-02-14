@@ -1,4 +1,4 @@
-# Working with dates
+## Working with dates
 There is no TO_DATE() function in SQL Server. Equivalent functions are CAST() and CONVERT(). 
 
 Where CONVERT() is more rich function and mostly used to get different styles of datetime data.
@@ -43,7 +43,7 @@ select DATEPART(m, '2015-01-13')  -- 01
 select DATEPART(d, '2015-01-13')  -- 13
 ```
 
-#Data manipulation
+##Data manipulation
 An example:
 ```sql
 SELECT 'x' + REPLACE(UPPER(RTRIM(LTRIM(' Hans '))), '$', '') + 'x'
@@ -60,7 +60,7 @@ select LEN('Hans')
 -- Gibt 4
 ```
 
-#Collation
+##Collation
 Die Collation definiert den zu verwendenden Zeichensatz. Sie kann auf folgenden Ebenen definiert werden:
 
 * Datenbankserver
@@ -102,7 +102,7 @@ GeoPC_WO_Places
 WHERE locality='Denee'
 ```
 
-#Text suchen in Views und Stored Procedures
+##Text suchen in Views und Stored Procedures
 ```sql
 SELECT DISTINCT o.name AS Object_Name,o.type_desc
 FROM sys.sql_modules m
@@ -111,7 +111,7 @@ ON m.object_id=o.object_id
 WHERE m.definition Like '%CASE WHEN a.TBE%'
 ```
 
-#Kriterien auf OUTER JOIN-Tabelle anwenden
+##Kriterien auf OUTER JOIN-Tabelle anwenden
 Im nachfolgenden Beispiel wird aufgezeigt, wie Kriterien auf die Tabelle im JOIN angewendet werden können:
 ```sql
 select t1.*
@@ -123,7 +123,7 @@ where t1.EINWOHNER_CD='E'
 and t2.ID is null -- alles aus t1, wo keine übereinstimmenden in t2
 ```
 
-#Transaktionslog leeren
+##Transaktionslog leeren
 1. Recovery Mode auf Simple einstellen
 2. Tasks/Shrink/Files
 3. File type: Log / OK
