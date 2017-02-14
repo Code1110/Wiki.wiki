@@ -68,3 +68,62 @@ Die Collation definiert den zu verwendenden Zeichensatz. Sie kann auf folgenden 
 * Attribut
 
 Im Namen der Collation sind folgende Kürzel enthalten:
+
+Kürzel | Bedeutung
+--- | ---
+100 | Das Kürzel 100 bedeutet, dass der Zeichensatz eine grössere Auswahl an Zeichen zur Verfügung stellt. Die Zeichensätze mit "100" im Namen wurden später eingeführt.
+CS / CI | **Case Sensitive:** A != a, **Case Insensitive:** A == a
+AS / AI | **Accent Sensitive:** a != ä, **Accent Insensitive:** a == ä
+KS | **Kana Sensitive:** Wird nur für Japanisch verwendet. Hiragana- und Katakana Zeichen werden unterschiedlich behandelt.
+WS | **Width Sensitive:** Wenn aktiv (also Sensitive), wird das gleichen Zeichen in Unicode und in Nicht-Unicode nicht als gleiches Zeichen behandelt.
+SQL | Ist aus Kompatibilitätsgründen zu SQL Server bis und mit Version 2005 vorhanden.
+BIN | ?
+BIN2 | ?
+
+Siehe auch (http://www.dbi-services.com/index.php/blog/entry/collation-changes-in-microsoft-sql-server-are-not-that-simple)
+
+Die Collation kann auch direkt im JOIN angegeben werden:
+
+```sql
+--
+-- Auf der DB eingestellt ist: "Latin1_General_CI_AI"
+--
+--
+-- Findet "Denée" NICHT:
+--
+SELECT * FROM
+GeoPC_WO_Places
+WHERE locality='Denee' COLLATE Latin1_General_CI_AS
+--
+-- Findet "Denée":
+--
+SELECT * FROM
+GeoPC_WO_Places
+WHERE locality='Denee'
+```
+
+#Text suchen in Views und Stored Procedures
+```sql
+SELECT DISTINCT o.name AS Object_Name,o.type_desc
+FROM sys.sql_modules m
+INNER JOIN sys.objects o
+ON m.object_id=o.object_id
+WHERE m.definition Like '%CASE WHEN a.TBE%'
+```
+
+#Kriterien auf OUTER JOIN-Tabelle anwenden
+Im nachfolgenden Beispiel wird aufgezeigt, wie Kriterien auf die Tabelle im JOIN angewendet werden können:
+```sql
+select t1.*
+from t1
+left outer join t2 on t1.ID = t2.ID  -- alles aus t1 und nur übereinstimmende aus t2
+and t2.ADRESSART = 'MAIN' -- Zusatzkriterium für t2
+and t2.GUELTIGBIS is null -- Zusatzkriterium für t2
+where t1.EINWOHNER_CD='E'
+and t2.ID is null -- alles aus t1, wo keine übereinstimmenden in t2
+```
+
+#Transaktionslog leeren
+1. Recovery Mode auf Simple einstellen
+2. Tasks/Shrink/Files
+3. File type: Log / OK
