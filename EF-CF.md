@@ -1,4 +1,10 @@
-##Using EFCF via Package Manager Console
+* [Using EFCF via Package Manager Console](#sqlce)
+* [Model](#model)
+* [SQL Server Compact](#sqlce)
+
+---
+
+##Using EFCF via Package Manager Console<a name="useefce"/>
 ```
 1. enable-migrations
 2. add-migration Initial
@@ -8,7 +14,8 @@ Auf gewisse Migration wechseln: Update-Database –TargetMigration: AddBlogUrl
 Auf ganz leere Datenbank wechseln: Update-Database –TargetMigration: $InitialDatabase
 ```
 
-##Model
+
+##Model<a name="model"/>
 Parent (Messung)
 ```csharp
 public virtual ICollection<Temperatur> Messdaten { get; set; }
@@ -40,7 +47,8 @@ ApplicationDbContext
     }
 ```
 
-##SQL Server Compact
+
+##SQL Server Compact<a name="sqlce"/>
 **Toolbox**
 
 Install via Extensions and Updates in Visual Studio
