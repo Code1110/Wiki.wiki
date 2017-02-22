@@ -8,6 +8,38 @@ Auf gewisse Migration wechseln: Update-Database –TargetMigration: AddBlogUrl
 Auf ganz leere Datenbank wechseln: Update-Database –TargetMigration: $InitialDatabase
 ```
 
+##Model
+Parent (Messung)
+```csharp
+public virtual ICollection<Temperatur> Messdaten { get; set; }
+```
+
+Child (Temperatur)
+```csharp
+public int? MessungID { get; set; }
+public virtual Messung Messung { get; set; }
+```
+
+ApplicationDbContext
+```csharp
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
+    {
+        public ApplicationDbContext()
+            : base("DefaultConnection", throwIfV1Schema: false)
+        {
+        }
+        
+        public static ApplicationDbContext Create()
+        {
+            return new ApplicationDbContext();
+        }
+
+        public System.Data.Entity.DbSet<Temperatur> Temperaturs { get; set; }
+
+        public System.Data.Entity.DbSet<Messung> Messungen { get; set; }
+    }
+```
+
 ##SQL Server Compact
 **Toolbox**
 
