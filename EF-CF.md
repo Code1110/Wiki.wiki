@@ -4,6 +4,8 @@
 
 ---
 
+Tutorial: http://www.entityframeworktutorial.net/code-first/entity-framework-code-first.aspx
+
 ##Using EFCF via Package Manager Console<a name="useefce"/>
 ```
 1. enable-migrations
