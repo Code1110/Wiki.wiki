@@ -5,6 +5,7 @@
 * [Kriterien auf OUTER JOIN-Tabelle anwenden](#critoutjoin)
 * [Transaktionslog leeren](#translog)
 * [Get all fields from all tables](#allfieldsfromtables)
+* [Find Overlapping (Conflicting) Date Ranges](#conflictingRanges)
 
 ## Working with dates<a name="workwithdates"/>
 There is no TO_DATE() function in SQL Server. Equivalent functions are CAST() and CONVERT(). 
@@ -155,3 +156,6 @@ INNER JOIN [INFORMATION_SCHEMA].[TABLES] ON [INFORMATION_SCHEMA].[COLUMNS].[TABL
 WHERE TABLE_TYPE='BASE TABLE'
 ORDER BY [INFORMATION_SCHEMA].[COLUMNS].[TABLE_NAME], COLUMN_NAME
 ```
+
+##Find Overlapping (Conflicting) Date Ranges<a name="conflictingRanges"/>
+http://salman-w.blogspot.ch/2012/06/sql-query-overlapping-date-ranges.html
