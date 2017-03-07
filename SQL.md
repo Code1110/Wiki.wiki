@@ -158,4 +158,19 @@ ORDER BY [INFORMATION_SCHEMA].[COLUMNS].[TABLE_NAME], COLUMN_NAME
 ```
 
 ##Find Overlapping (Conflicting) Date Ranges<a name="conflictingRanges"/>
+```sql
+-- === Date Range Query for Exclusive End Dates ===
+-- 1.1) select date ranges that lie outside [d1, d2) (d2 and end_date are exclusive)
+SELECT * FROM <table> WHERE @d2 <= start_date OR  end_date <= @d1
+
+-- 1.2) select date ranges that overlap [d1, d2) (d2 and end_date are exclusive)
+SELECT * FROM <table> WHERE @d2 >  start_date AND end_date >  @d1
+
+-- === Date Range Query for Inclusive End Dates ===
+-- 2.1) select date ranges that lie outside [d1, d2] (d2 and end_date are inclusive)
+SELECT * FROM <table> WHERE @d2 <  start_date OR  end_date <  @d1
+
+-- 2.2) select date ranges that overlap [d1, d2] (d2 and end_date are inclusive)
+SELECT * FROM <table> WHERE @d2 >= start_date AND end_date >= @d1
+```
 http://salman-w.blogspot.ch/2012/06/sql-query-overlapping-date-ranges.html
