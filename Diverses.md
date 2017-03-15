@@ -1,4 +1,5 @@
-##Bedingte Formatierung im Excel
+## Bedingte Formatierung im Excel
+
 Anwenden einer bedingten Formatierung im Excel auf eine ganze Zeile in Abhängigkeit des Wertes eines bestimmten Feldes.
 
 1. Bedingte Formatierung / Neue Regel
