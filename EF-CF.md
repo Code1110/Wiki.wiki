@@ -6,7 +6,7 @@
 
 Tutorial: http://www.entityframeworktutorial.net/code-first/entity-framework-code-first.aspx
 
-##Using EFCF via Package Manager Console<a name="useefce"/>
+## Using EFCF via Package Manager Console<a name="useefce"/>
 ```
 1. enable-migrations
 2. add-migration Initial
@@ -17,7 +17,7 @@ Auf ganz leere Datenbank wechseln: Update-Database –TargetMigration: $InitialD
 ```
 
 
-##Model<a name="model"/>
+## Model<a name="model"/>
 Parent (Messung)
 ```csharp
 public virtual ICollection<Temperatur> Messdaten { get; set; }
@@ -50,7 +50,7 @@ ApplicationDbContext
 ```
 
 
-##SQL Server Compact<a name="sqlce"/>
+## SQL Server Compact<a name="sqlce"/>
 **Toolbox**
 
 Install via Extensions and Updates in Visual Studio
