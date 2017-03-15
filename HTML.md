@@ -9,7 +9,7 @@
 
 ## Base HTML5
 
-````html
+```html
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -23,4 +23,4 @@
     <input type="text" placeholder="Lastname" autofocus autocomplete="off" />
 </body>
 </html>
-````
+```
