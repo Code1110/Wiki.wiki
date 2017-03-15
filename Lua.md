@@ -1,7 +1,8 @@
 * [GPIO](#gpio)
 * [WIFI](#wifi)
 
-##GPIO<a name="gpio"/>
+## GPIO<a name="gpio"></a>
+
 ```lua
 gpio.mode(1, gpio.OUTPUT)
 gpio.write(1, gpio.LOW)
@@ -14,7 +15,8 @@ gpio.mode(1, gpio.INT, gpio.PULLUP)
 gpio.trig(1, "down", function(level) print(level) end)
 ```
 
-#WIFI<a name="wifi"/>
+## WIFI<a name="wifi"></a>
+
 ```lua
 wifi.setmode(wifi.STATION)  -- wifi.SOFTAP, wifi.STATIONAP
 
