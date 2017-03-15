@@ -16,7 +16,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles.css" />
-    <script src="myscript.js" />
+    <script src="https://code.jquery.com/jquery-3.1.1.min.js" />
 </head>
 <body>
     <img src="html5.gif" alt="HTML5" style="width:128px; height:128px" />
