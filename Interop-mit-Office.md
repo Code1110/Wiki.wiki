@@ -1,7 +1,7 @@
-#Ausgangslage
+# Ausgangslage
 Nachfolgend werden einige Erkenntnisse zu Interop mit Office festgehalten. Die Assemblies sind in `C:\Program Files (x86)\Microsoft Visual Studio 12.0\Visual Studio Tools for Office\PIA` zu finden. Die gewünschte Assembly (z.B. `Microsoft.Office.Interop.Outlook.dll`) muss in den Lib-Ordner kopiert und aus dem Projekt referenziert werden.
 
-#Erstellen von Terminen im Outlook
+# Erstellen von Terminen im Outlook
 Um im Outlook Termine zu erstellen, wird die Assembly `Microsoft.Office.Interop.Outlook.dll` verwendet. Für dieses Beispiel wurde die Version 11.0.5530.0 verwendet. Folgende Outlook-Versionen wurden erfolgreich getestet:
 
 Version | Windows Version | Hinweise
