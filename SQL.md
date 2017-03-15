@@ -7,7 +7,7 @@
 * [Get all fields from all tables](#allfieldsfromtables)
 * [Find Overlapping (Conflicting) Date Ranges](#conflictingRanges)
 
-## Working with dates<a name="workwithdates"/>
+##  Working with dates<a name="workwithdates"/>
 There is no TO_DATE() function in SQL Server. Equivalent functions are CAST() and CONVERT(). 
 
 Where CONVERT() is more rich function and mostly used to get different styles of datetime data.
@@ -52,7 +52,7 @@ select DATEPART(m, '2015-01-13')  -- 01
 select DATEPART(d, '2015-01-13')  -- 13
 ```
 
-##Data manipulation<a name="dataman"/>
+## Data manipulation<a name="dataman"/>
 An example:
 ```sql
 SELECT 'x' + REPLACE(UPPER(RTRIM(LTRIM(' Hans '))), '$', '') + 'x'
@@ -69,7 +69,7 @@ select LEN('Hans')
 -- Gibt 4
 ```
 
-##Collation<a name="collation"/>
+## Collation<a name="collation"/>
 Die Collation definiert den zu verwendenden Zeichensatz. Sie kann auf folgenden Ebenen definiert werden:
 
 * Datenbankserver
@@ -111,7 +111,7 @@ GeoPC_WO_Places
 WHERE locality='Denee'
 ```
 
-##Text suchen in Views und Stored Procedures<a name="textstorproc"/>
+## Text suchen in Views und Stored Procedures<a name="textstorproc"/>
 ```sql
 SELECT DISTINCT o.name AS Object_Name,o.type_desc
 FROM sys.sql_modules m
@@ -120,7 +120,7 @@ ON m.object_id=o.object_id
 WHERE m.definition Like '%CASE WHEN a.TBE%'
 ```
 
-##Kriterien auf OUTER JOIN-Tabelle anwenden<a name="critoutjoin"/>
+## Kriterien auf OUTER JOIN-Tabelle anwenden<a name="critoutjoin"/>
 Im nachfolgenden Beispiel wird aufgezeigt, wie Kriterien auf die Tabelle im JOIN angewendet werden können:
 ```sql
 select t1.*
@@ -132,12 +132,12 @@ where t1.EINWOHNER_CD='E'
 and t2.ID is null -- alles aus t1, wo keine übereinstimmenden in t2
 ```
 
-##Transaktionslog leeren<a name="translog"/>
+## Transaktionslog leeren<a name="translog"/>
 1. Recovery Mode auf Simple einstellen
 2. Tasks/Shrink/Files
 3. File type: Log / OK
 
-##Get all fields from all tables<a name="allfieldsfromtables"/>
+## Get all fields from all tables<a name="allfieldsfromtables"/>
 ```sql
 SELECT [INFORMATION_SCHEMA].[COLUMNS].[TABLE_NAME]
       ,[COLUMN_NAME]
@@ -157,7 +157,7 @@ WHERE TABLE_TYPE='BASE TABLE'
 ORDER BY [INFORMATION_SCHEMA].[COLUMNS].[TABLE_NAME], COLUMN_NAME
 ```
 
-##Find Overlapping (Conflicting) Date Ranges<a name="conflictingRanges"/>
+## Find Overlapping (Conflicting) Date Ranges<a name="conflictingRanges"/>
 ```sql
 -- === Date Range Query for Exclusive End Dates ===
 -- 1.1) select date ranges that lie outside [d1, d2) (d2 and end_date are exclusive)
