@@ -1,8 +1,9 @@
 * [AJAX Post](#ajaxpost)
 * [AJAX Get](#ajaxget)
 
-##AJAX Post<a name="ajaxpost"/>
-```js
+## AJAX Post<a name="ajaxpost"></a>
+
+```javascript
     $.ajax({
         url: "/api/Values",
         type: "POST",
@@ -12,15 +13,16 @@
         {
             $("#info").html("Sende")
         }
-    }).success(function () {
+    }).done(function () {
         $("#info").html("OK");
-    }).error(function (jqXHR, textStatus, errorThrown) {
+    }).fail(function (jqXHR, textStatus, errorThrown) {
         $("#info").html("Fehler: " + textStatus + " " + errorThrown);
     });
 ```
 
-##AJAX Get<a name="ajaxget"/>
-```js
+## AJAX Get<a name="ajaxget"></a>
+
+```javascript
     $.ajax({
         url: serviceUrl,
         data: { plz: 3097, onlyActive: true }
@@ -32,7 +34,7 @@
         });
 
         response(flat);
-    }).error(function (xhr, textStatus, errorThrown) {
+    }).fail(function (xhr, textStatus, errorThrown) {
         alert("Fehler: " + errorThrown);
     });
 ```
