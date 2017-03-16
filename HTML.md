@@ -32,10 +32,21 @@
 <body>
     <script>
         $(document).ready(function () {
-            $("body").append($("<ul/>").attr("id", "myUl").append($("<li/>").attr("id", "myID").html("Test")));
+            $("body").append($("<ul/>").attr("id", "myUl")
+                     .append($("<li/>").attr("id", "myLi").addClass("hene").html("Test")));
 
             $("#cboItems").change(function () {
                 console.log($(this).val());
+            });
+
+            $("#myLi").click(function () {
+                if ($(this).hasClass("hene")) {
+                    $(this).addClass("wale").removeClass("hene");
+                }
+                else {
+                    $(this).addClass("hene").removeClass("wale");
+                }
+                
             });
         });
     </script>
