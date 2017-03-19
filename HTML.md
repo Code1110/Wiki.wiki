@@ -1,13 +1,15 @@
-* Links
-* Base
+* [Links](#links)
+* [Base](#base)
+* [Misc](#misc)
+* [Bootstrap](#bootstrap)
 
-## Links
+## Links <a name="links"/>
 
 * https://www.w3schools.com
 * https://cloudfour.com/thinks/autofill-what-web-devs-should-know-but-dont/
 * https://html.spec.whatwg.org/multipage/forms.html#autofill
 
-## Base HTML5
+## Base HTML5 <a name="base"/>
 
 ```html
 <!DOCTYPE html>
@@ -17,7 +19,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Page</title>
     <link rel="stylesheet" href="styles.css" />
+    <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 </head>
 <body>
     <img src="html5.gif" alt="HTML5" style="width:128px; height:128px" />
@@ -26,7 +32,7 @@
 </html>
 ```
 
-# Misc
+## Misc <a name="misc"/>
 
 ```html
 <body>
@@ -59,4 +65,36 @@
     </select>
 
 </body>
+```
+
+## Bootstrap <a name="bootstrap"/>
+```html
+<!-- Misc Stuff -->
+<p>Geben Sie <code>Console.WriteLine</code> ein und drücken Sie <kbd>Ctrl+A</kbd>.</p>
+
+<!-- A horizontal Form (https://www.w3schools.com/bootstrap/bootstrap_forms.asp) -->
+<div class="row">
+    <div class="col-sm-6">
+        <form class="form-horizontal">
+            <div class="form-group">
+                <label for="vorname" class="control-label col-sm-2">Vorname:</label>
+                <div class="col-sm-10">
+                    <input type="text" placeholder="Vorname" class="form-control" id="vorname" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="nachname" class="control-label col-sm-2">Nachname:</label>
+                <div class="col-sm-10">
+                    <input type="text" placeholder="Nachname" class="form-control" id="nachname" />
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <input type="submit" name="senden" value="Senden" class="btn btn-default" />
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="col-sm-6"></div>
+</div>
 ```
