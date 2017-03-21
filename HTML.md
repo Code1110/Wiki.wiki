@@ -98,3 +98,37 @@
     <div class="col-sm-6"></div>
 </div>
 ```
+
+Navigation + Size detection:
+```html
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">Test</a>
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="/">Home</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12" style="background-color: burlywood; height: 400px;">
+                <p>We are on:
+                    <span class="visible-xs">xs</span>
+                    <span class="visible-sm">sm</span>
+                    <span class="visible-md">md</span>
+                    <span class="visible-lg">lg</span>
+                </p>
+            </div>
+        </div>
+    </div>
+```
