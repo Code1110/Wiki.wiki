@@ -1,0 +1,10 @@
+## Utils
+* http://codepen.io/pen/
+
+## HTML
+* [Viewport units: vw, vh, vmin, vmax](https://web-design-weekly.com/2014/11/18/viewport-units-vw-vh-vmin-vmax/)
+
+## VSTS
+* [Delta File Copy Task](https://marketplace.visualstudio.com/items?itemName=TotalALM.totalalm-deltafilecopy)
+* [FtpUpload Task Source](https://github.com/Microsoft/vsts-tasks/blob/master/Tasks/FtpUpload/ftputils.ts)
+* [Overview of extensions for Visual Studio Team Services](https://www.visualstudio.com/en-us/docs/integrate/extensions/overview)
