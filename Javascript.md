@@ -1,5 +1,6 @@
 * [AJAX Post](#ajaxpost)
 * [AJAX Get](#ajaxget)
+* [jQuery Flash](#jqflash")
 
 ## AJAX Post<a name="ajaxpost"></a>
 
@@ -37,4 +38,12 @@
     }).fail(function (xhr, textStatus, errorThrown) {
         alert("Fehler: " + errorThrown);
     });
+```
+
+## jQuery Flash <a name="jqflash"></a>
+```js
+    jQuery.fn.flash = function (duration) {
+        this.animate({ opacity: 0.25 }, duration / 2)
+            .animate({ opacity: 1 }, duration / 2);
+    };
 ```
