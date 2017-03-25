@@ -41,6 +41,7 @@
 ```
 
 ## jQuery Flash <a name="jqflash"></a>
+For the `background-color` effect jquery.color is really required.
 ```js
     jQuery.fn.flash = function (duration) {
         this.animate({ opacity: 0.25 }, duration / 2)
