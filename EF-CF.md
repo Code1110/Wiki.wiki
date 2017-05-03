@@ -31,7 +31,9 @@ public virtual Messung Messung { get; set; }
 
 ApplicationDbContext
 ```csharp
-    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
+    using System.Data.Entity;
+
+    public class ApplicationDbContext : DbContext
     {
         public ApplicationDbContext()
             : base("DefaultConnection", throwIfV1Schema: false)
