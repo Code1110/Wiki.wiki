@@ -1,4 +1,5 @@
 * [GPIO](#gpio)
+* [Timer](#timer)
 * [WIFI](#wifi)
 
 ## GPIO<a name="gpio"></a>
@@ -13,6 +14,19 @@ gpio.read(1) -- returns 0 = low, 1 = high
 
 gpio.mode(1, gpio.INT, gpio.PULLUP)
 gpio.trig(1, "down", function(level) print(level) end)
+```
+
+## Timer<a name="timer"></a>
+```lua
+t1 = tmr:create()
+
+t1:alarm(1000, tmr.ALARM_AUTO, function()
+...
+end)
+
+t1:stop()
+
+-- tmr.ALARM_SINGLE
 ```
 
 ## WIFI<a name="wifi"></a>
