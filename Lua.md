@@ -27,4 +27,7 @@ station_cfg.pwd="password"
 station_cfg.save=true  -- save config or not
 station_cfg.auto=true  -- autoconnect or not -> if not, call wifi.sta.connect()
 wifi.sta.config(station_cfg)
+
+--In older nodemcu versions:
+wifi.sta.config("SSID", "Password")
 ```
