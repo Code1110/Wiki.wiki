@@ -44,4 +44,13 @@ wifi.sta.config(station_cfg)
 
 --In older nodemcu versions:
 wifi.sta.config("SSID", "Password")
+
+--enable eventmon:
+wifi.eventmon.register(wifi.eventmon.STA_CONNECTED, function(t)
+print("Connected to Access Point: "..t.SSID)
+end)
+
+wifi.eventmon.register(wifi.eventmon.STA_GOT_IP, function(t)
+print("Got IP: "..t.IP)
+end)
 ```
