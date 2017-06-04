@@ -15,3 +15,7 @@
 * [Delta File Copy Task](https://marketplace.visualstudio.com/items?itemName=TotalALM.totalalm-deltafilecopy)
 * [FtpUpload Task Source](https://github.com/Microsoft/vsts-tasks/blob/master/Tasks/FtpUpload/ftputils.ts)
 * [Overview of extensions for Visual Studio Team Services](https://www.visualstudio.com/en-us/docs/integrate/extensions/overview)
+
+## IoT
+* https://www.lua.org/manual/5.3/
+* https://www.quinapalus.com/hd44780udg.html
