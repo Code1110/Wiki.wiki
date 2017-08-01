@@ -53,4 +53,27 @@ end)
 wifi.eventmon.register(wifi.eventmon.STA_GOT_IP, function(t)
 print("Got IP: "..t.IP)
 end)
+
+wifi.eventmon.register(wifi.eventmon.STA_DISCONNECTED, function(t)
+    -- this function is being called continuously
+    -- after disconnect occours.
+    print("Disconnected from Access Point: "..t.SSID.." because "..t.reason)
+    if (t.reason == 201) then
+        -- NO_AP_FOUND
+        print("NO_AP_FOUND")
+    end
+end)
+
+-- create Access Point
+wifi.setmode(wifi.STATIONAP, false)
+
+cfg =
+{
+    ssid="myssid",
+    pwd="some8chars",
+    auth=wifi.WPA2_PSK,
+    save=false
+}
+
+wifi.ap.config(cfg)
 ```
