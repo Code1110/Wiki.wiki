@@ -26,7 +26,8 @@ end)
 
 t1:stop()
 
--- tmr.ALARM_SINGLE
+-- tmr.ALARM_SINGLE = 0
+-- tmr.ALARM_AUTO = 1
 ```
 
 ## WIFI<a name="wifi"></a>
