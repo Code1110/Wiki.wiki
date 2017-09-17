@@ -123,10 +123,10 @@ Navigation + Size detection:
         <div class="row">
             <div class="col-md-12" style="background-color: burlywood; height: 400px;">
                 <p>We are on:
-                    <span class="visible-xs">xs</span>
-                    <span class="visible-sm">sm</span>
-                    <span class="visible-md">md</span>
-                    <span class="visible-lg">lg</span>
+                    <span class="visible-xs-inline">xs</span>
+                    <span class="visible-sm-inline">sm</span>
+                    <span class="visible-md-inline">md</span>
+                    <span class="visible-lg-inline">lg</span>
                 </p>
             </div>
         </div>
