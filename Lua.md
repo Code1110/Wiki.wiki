@@ -1,6 +1,7 @@
 * [GPIO](#gpio)
 * [Timer](#timer)
 * [WIFI](#wifi)
+* [Show globals](#globals)
 
 ## GPIO<a name="gpio"></a>
 
@@ -77,4 +78,10 @@ cfg =
 }
 
 wifi.ap.config(cfg)
+```
+
+## Show globals<a name="globals"></a>
+
+```lua
+for k,v in pairs(_G) do print(k,v) end
 ```
