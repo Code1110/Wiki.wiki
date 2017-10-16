@@ -1,6 +1,8 @@
 * [GPIO](#gpio)
+* [GPIO ESP32](#gpio32)
 * [Timer](#timer)
 * [WIFI](#wifi)
+* [WIFI ESP32](#wifiesp32)
 * [Show globals](#globals)
 
 ## GPIO<a name="gpio"></a>
@@ -15,6 +17,13 @@ gpio.read(1) -- returns 0 = low, 1 = high
 
 gpio.mode(1, gpio.INT, gpio.PULLUP)
 gpio.trig(1, "down", function(level) print(level) end)
+```
+
+## GPIO ESP32<a name="gpio32"></a>
+
+```lua
+gpio.config( { gpio=12, dir=gpio.OUT } )  -- dir=gpio.IN || gpio.OUT || gpio.IN_OUT
+gpio.write(12, 0)
 ```
 
 ## Timer<a name="timer"></a>
@@ -78,6 +87,24 @@ cfg =
 }
 
 wifi.ap.config(cfg)
+```
+
+## WIFI EP32<a name="wifiesp32"></a>
+```lua
+wifi.mode(wifi.STATION)
+
+wifi.sta.on("got_ip", function(ev, info)
+  print("Got IP:", info.ip, "netmask", info.netmask, "gw", info.gw)
+end)
+
+wifi.start()
+
+station_cfg={}
+station_cfg.ssid="ssid"
+station_cfg.pwd="pwd"
+station_cfg.save=true  -- save config or not
+station_cfg.auto=true  -- autoconnect or not -> if not, call wifi.sta.connect()
+wifi.sta.config(station_cfg)
 ```
 
 ## Show globals<a name="globals"></a>
