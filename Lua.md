@@ -65,11 +65,13 @@ Mode:
 wifi.setmode(wifi.STATION)  -- wifi.SOFTAP, wifi.STATIONAP
 
 --connect to Access Point
-station_cfg={}
-station_cfg.ssid="NODE-AABBCC"
-station_cfg.pwd="password"
-station_cfg.save=true  -- save config or not
-station_cfg.auto=true  -- autoconnect or not -> if not, call wifi.sta.connect()
+station_cfg =
+{
+    ssid="TargetSSID",
+    pwd="password",
+    save=true,  -- save config or not
+    auto=true,  -- autoconnect or not -> if not, call wifi.sta.connect()
+}
 wifi.sta.config(station_cfg)
 
 --enable eventmon:
