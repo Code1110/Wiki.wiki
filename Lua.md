@@ -42,6 +42,25 @@ t1:stop()
 
 ## WIFI<a name="wifi"></a>
 
+### Constants
+```
+Status:
+0: STA_IDLE
+1: STA_CONNECTING
+2: STA_WRONGPWD
+3: STA_APNOTFOUND
+4: STA_FAIL
+5: STA_GOTIP
+
+Mode:
+1: STATION
+2: SOFTAP
+3: STATIONAP
+0: NULLMODE
+```
+
+### Connect
+
 ```lua
 wifi.setmode(wifi.STATION)  -- wifi.SOFTAP, wifi.STATIONAP
 
@@ -74,7 +93,11 @@ end)
 
 --In older nodemcu versions:
 wifi.sta.config("SSID", "Password")
+```
 
+### Print AP list
+
+```lua
 -- Print AP list that is easier to read
 function listap(t) -- (SSID : Authmode, RSSI, BSSID, Channel)
     print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
@@ -84,7 +107,11 @@ function listap(t) -- (SSID : Authmode, RSSI, BSSID, Channel)
     end
 end
 wifi.sta.getap(1, listap)
+```
 
+### Create Access Point
+
+```lua
 -- create Access Point
 wifi.setmode(wifi.STATIONAP, false)
 
