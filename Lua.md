@@ -149,5 +149,9 @@ wifi.sta.config(station_cfg)
 ## Show globals<a name="globals"></a>
 
 ```lua
+-- globals:
 for k,v in pairs(_G) do print(k,v) end
+
+-- loaded modules:
+for k,v in pairs(package.loaded) do print(k,v) end
 ```
