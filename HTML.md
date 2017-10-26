@@ -26,8 +26,14 @@
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 </head>
 <body>
-    <img src="html5.gif" alt="HTML5" style="width:128px; height:128px" />
-    <input type="text" placeholder="Lastname" autofocus autocomplete="off" />
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <img src="html5.gif" alt="HTML5" style="width:128px; height:128px" />
+                <input type="text" placeholder="Lastname" autofocus autocomplete="off" />
+            </div>
+        </div>
+    </div>
 </body>
 </html>
 ```
