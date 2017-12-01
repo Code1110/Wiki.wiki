@@ -63,7 +63,7 @@ $.ajax({
 ```
 
 ## jQuery Flash <a name="jqflash"></a>
-For the `background-color` effect jquery.color is really required.
+For the `background-color` effect <a href="https://github.com/jquery/jquery-color">jquery.color</a> is required.
 ```js
     jQuery.fn.flash = function (duration) {
         this.animate({ opacity: 0.25 }, duration / 2)
