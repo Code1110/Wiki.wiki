@@ -1,5 +1,6 @@
 * [AJAX Post](#ajaxpost)
 * [AJAX Get](#ajaxget)
+* [AJAX NodeMCU](#ajaxnodemcu)
 * [jQuery Flash](#jqflash)
 * [Date()](#dates)
 
@@ -11,8 +12,7 @@
         type: "POST",
         data: JSON.stringify($("#temper").val()),
         contentType: "application/json",
-        beforeSend: function ()
-        {
+        beforeSend: function () {
             $("#info").html("Sende")
         }
     }).done(function () {
@@ -35,10 +35,31 @@
             flat.push({ label: value.Plz + " " + value.Ort, value: value.Plz, objekt: value });
         });
 
+        // for jquery autocomplete:
         response(flat);
     }).fail(function (xhr, textStatus, errorThrown) {
         alert("Fehler: " + errorThrown);
     });
+```
+
+## AJAX NodeMCU <a name="ajaxnodemcu"></a>
+
+```javascript
+$.ajax({
+    url: nodeUrl + "/gettemp",
+    type: "GET",
+    contentType: "text/plain",
+    beforeSend: function () {
+        $("#mainLoader").show();
+    },
+    success: function (data) {
+        $("#mainLoader").hide();
+        $("#temp").html(data[0].temp.toFixed(1) + "°C");
+    },
+    error: function (jqXHR, textStatus, errorThrown) {
+
+    }
+});
 ```
 
 ## jQuery Flash <a name="jqflash"></a>
