@@ -1,6 +1,7 @@
 * [AJAX Post](#ajaxpost)
 * [AJAX Get](#ajaxget)
-* [jQuery Flash](#jqflash")
+* [jQuery Flash](#jqflash)
+* [Date()](#dates)
 
 ## AJAX Post<a name="ajaxpost"></a>
 
@@ -47,4 +48,27 @@ For the `background-color` effect jquery.color is really required.
         this.animate({ opacity: 0.25 }, duration / 2)
             .animate({ opacity: 1 }, duration / 2);
     };
+```
+
+## Date() <a name="dates"></a>
+
+```js
+// new date from unix ts
+var ts = 1512084140; // 2017-11-30T23:22:20+00:00 in ISO 8601
+var d = new Date(ts * 1000);
+
+// get unix ts in browsers timezone
+var ts = d.getTime() / 1000;
+
+// get local date in browsers timezone
+var dat = d.toLocaleString("de-CH");
+
+// get "2017-12-01 23:55:01.125" in UTC
+var datutc = d.toISOString().replace("T", " ").replace("Z", "");
+
+// get "2017-12-01 23:55:01.125" in browsers timezone
+var d = new Date(ts * 1000);
+var tzoffset = (new Date()).getTimezoneOffset() * 60000; //offset in milliseconds
+var localISOTime = (new Date(d - tzoffset)).toISOString().slice(0, -1).replace("T", " ");
+
 ```
