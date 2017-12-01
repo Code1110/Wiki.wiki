@@ -4,6 +4,8 @@
 * [WIFI](#wifi)
 * [WIFI ESP32](#wifiesp32)
 * [Show globals](#globals)
+* [and or](#andor)
+* [SNTP](#sntp)
 
 ## GPIO<a name="gpio"></a>
 
@@ -154,4 +156,18 @@ for k,v in pairs(_G) do print(k,v) end
 
 -- loaded modules:
 for k,v in pairs(package.loaded) do print(k,v) end
+```
+
+## and or<a name="andor"></a>
+
+```lua
+rssi = (type(wifi.sta.getrssi) ~= "nil") and wifi.sta.getrssi() or 0
+```
+
+## SNTP<a name="sntp"></a>
+
+```lua
+sntp.sync(nil, function () 
+	local sec, usec = rtctime.get()
+end)
 ```
