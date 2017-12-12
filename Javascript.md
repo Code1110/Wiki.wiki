@@ -98,6 +98,14 @@ var localISOTime = (new Date(d - tzoffset)).toISOString().slice(0, -1).replace("
 ## CSS-Selectors <a name="csss"></a>
 
 ```javascript
+// E[foo]        an E element with a "foo" attribute (CSS 2)
+// E[foo="bar"]  value is exactly equal to "bar" (CSS 2)
+// E[foo~="bar"] value is a list of whitespace-separated values, one of which is exactly equal to "bar" (CSS 2)
+// E[foo^="bar"] value begins exactly with the string "bar" (CSS 3)
+// E[foo$="bar"] value ends exactly with the string "bar" (CSS 3)
+// E[foo*="bar"] value contains the substring "bar" (CSS 3)
+// E[foo|="en"]  value has a hyphen-separated list of values beginning (from the left) with "en" (CSS 2)
+
 // Select all items with class=navigationText and whose href ends with the pagename
 $('.navigationText[href$="' + location.pathname.substring(location.pathname.lastIndexOf("/") + 1) + '"]').css("color", "chocolate");
 ```
