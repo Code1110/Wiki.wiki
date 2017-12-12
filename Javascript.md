@@ -3,6 +3,7 @@
 * [AJAX NodeMCU](#ajaxnodemcu)
 * [jQuery Flash](#jqflash)
 * [Date()](#dates)
+* [CSS-Selectors](#csss)
 
 ## AJAX Post<a name="ajaxpost"></a>
 
@@ -92,4 +93,11 @@ var d = new Date(ts * 1000);
 var tzoffset = (new Date()).getTimezoneOffset() * 60000; //offset in milliseconds
 var localISOTime = (new Date(d - tzoffset)).toISOString().slice(0, -1).replace("T", " ");
 
+```
+
+## CSS-Selectors <a name="csss"></a>
+
+```javascript
+// Select all items with class=navigationText and whose href ends with the pagename
+$('.navigationText[href$="' + location.pathname.substring(location.pathname.lastIndexOf("/") + 1) + '"]').css("color", "chocolate");
 ```
