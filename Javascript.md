@@ -4,6 +4,8 @@
 * [jQuery Flash](#jqflash)
 * [Date()](#dates)
 * [CSS-Selectors](#csss)
+* [Checkboxen](#chkbox)
+
 
 ## AJAX Post<a name="ajaxpost"></a>
 
@@ -108,4 +110,12 @@ var localISOTime = (new Date(d - tzoffset)).toISOString().slice(0, -1).replace("
 
 // Select all items with class=navigationText and whose href ends with the pagename
 $('.navigationText[href$="' + location.pathname.substring(location.pathname.lastIndexOf("/") + 1) + '"]').css("color", "chocolate");
+```
+
+## Checkboxen <a name="chkbox"></a>
+
+```javascript
+$(".mybox").prop("checked", true);
+$(".mybox").prop("checked", false);
+$(".mybox").is(":checked");
 ```
