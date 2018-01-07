@@ -105,7 +105,8 @@
 </div>
 ```
 
-Navigation + Size detection:
+## Navigation + Size detection
+
 ```html
     <div class="navbar navbar-inverse navbar-fixed-top">
         <div class="container">
@@ -137,4 +138,45 @@ Navigation + Size detection:
             </div>
         </div>
     </div>
+```
+
+## Modal
+
+```html
+    <div id="setupModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Setup</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="interval">Log Interval:</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="logInterval" />
+                            <span class="input-group-addon">Minutes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveSetup">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+```
+
+```js
+// Events:
+// show.bs.modal, shown.bs.modal, hide.bs.modal, hidden.bs.modal
+$("#setupModal").on('show.bs.modal', function () {
+});
+
+$("#setupModal").modal("show");
+$("#setupModal").modal("hide");
+$("#setupModal").modal("toggle");
 ```
