@@ -6,6 +6,7 @@
 * [Show globals](#globals)
 * [and or](#andor)
 * [SNTP](#sntp)
+* [Round Number](#round)
 
 ## GPIO<a name="gpio"></a>
 
@@ -170,4 +171,10 @@ rssi = (type(wifi.sta.getrssi) ~= "nil") and wifi.sta.getrssi() or 0
 sntp.sync(nil, function () 
 	local sec, usec = rtctime.get()
 end)
+```
+
+## Round Number<a name="round"></a>
+
+```lua
+=string.format("%.1f", 12.99894)
 ```
