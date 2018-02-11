@@ -5,7 +5,7 @@
 * [Date()](#dates)
 * [CSS-Selectors](#csss)
 * [Checkboxen](#chkbox)
-
+* [Dynamic JSON](#djson)
 
 ## AJAX Post<a name="ajaxpost"></a>
 
@@ -118,4 +118,11 @@ $('.navigationText[href$="' + location.pathname.substring(location.pathname.last
 $(".mybox").prop("checked", true);
 $(".mybox").prop("checked", false);
 $(".mybox").is(":checked");
+```
+
+## Dynamic JSON <a name="djson"></a>
+
+```javascript
+var device = devWidget.data("device");
+data: JSON.stringify({ [device]: on ? "on" : "off" }),
 ```
