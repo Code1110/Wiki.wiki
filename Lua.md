@@ -171,6 +171,10 @@ rssi = (type(wifi.sta.getrssi) ~= "nil") and wifi.sta.getrssi() or 0
 sntp.sync(nil, function () 
 	local sec, usec = rtctime.get()
 end)
+
+-- format to CH-Date:
+local tm = rtctime.epoch2cal(rtctime.get())
+local d = string.format("%02d.%02d.%04d %02d:%02d:%02d", tm.day, tm.mon, tm.year, tm.hour, tm.min, tm.sec)
 ```
 
 ## Round Number<a name="round"></a>
