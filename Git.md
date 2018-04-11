@@ -11,3 +11,12 @@ $ git fetch [remote]
 $ git pull
 $ git push [remote] [branch]
 ```
+
+Switch origin (push an already version controlled repo to another origin)
+
+```
+git remote rename origin old-origin
+git remote add origin http://newtarget.git
+git push -u origin --all
+git push -u origin --tags
+```
