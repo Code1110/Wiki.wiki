@@ -113,4 +113,5 @@ Scaffold-DbContext "Server=127.0.0.1;Port=6603;User Id=root;Password=pwd;Databas
 
 ```
 add-migration Initial
+update-database
 ```
