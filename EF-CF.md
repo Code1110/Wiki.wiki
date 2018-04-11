@@ -1,6 +1,7 @@
 * [Using EFCF via Package Manager Console](#sqlce)
 * [Model](#model)
 * [SQL Server Compact](#sqlce)
+* [.NET Core (MySQL)](#netcoremysql)
 
 ---
 
@@ -70,3 +71,46 @@ Right click in `SQL Server Compact Toolbox` on `Data Connections` and click `Add
 **Connection String**
 
 `<add name="DefaultConnection" connectionString="Data Source=|DataDirectory|\ImgGal.sdf" providerName="System.Data.SqlServerCe.4.0" />`
+
+## .NET Core (MySQL)<a name="netcoremysql"/>
+
+Add this to csproj:
+
+```
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="2.0.1" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="2.0.1" />
+  </ItemGroup>
+```
+
+**DB First**
+
+```
+Scaffold-DbContext "Server=127.0.0.1;Port=6603;User Id=root;Password=pwd;Database=mysql" "Pomelo.EntityFrameworkCore.MySql" -OutputDir Model
+```
+
+**Code First**
+
+1. Create Model
+2. Add DbContext:
+
+```
+    public class ApplicationDbContext : DbContext
+    {
+        public virtual DbSet<Person> Personen { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                optionsBuilder.UseMySql("Server=127.0.0.1;Port=6603;User Id=root;Password=pwd;Database=waledb");
+            }
+        }
+    }
+```
+
+3. Run:
+
+```
+add-migration Initial
+```
