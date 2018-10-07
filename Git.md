@@ -59,3 +59,7 @@ git remote add origin http://gitserver/Iot.Lua.git
 git push -u origin --all
 git push -u origin --tags
 ```
+
+**Ungit**
+
+just do `rm -r .git`
