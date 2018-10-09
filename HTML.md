@@ -2,6 +2,9 @@
 * [Base](#base)
 * [Misc](#misc)
 * [Bootstrap](#bootstrap)
+* Navigation + Size detection
+* Modal
+* Center horizontally and vertically
 
 ## Links <a name="links"/>
 
@@ -179,4 +182,38 @@ $("#setupModal").on('show.bs.modal', function () {
 $("#setupModal").modal("show");
 $("#setupModal").modal("hide");
 $("#setupModal").modal("toggle");
+```
+
+## Center horizontally and vertically
+```css
+.outer {
+  display: table;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+
+.middle {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.inner {
+  margin-left: auto;
+  margin-right: auto;
+  width: 120px;
+  /*whatever width you want*/
+}
+```
+
+```html
+<div class="outer">
+  <div class="middle">
+	<div class="inner" style="text-align: center;">
+	  <!--<h1>The Content</h1>
+	  <p>Once upon a midnight dreary...</p>-->
+	  <img src="Asterix.jpg" style="width: 120px; height: 120px; border: 1px solid black;" />
+	</div>
+  </div>
+</div>
 ```
