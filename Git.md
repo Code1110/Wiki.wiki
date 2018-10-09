@@ -10,6 +10,14 @@ $ git commit -m"[descriptive message]"
 $ git fetch [remote]
 $ git pull
 $ git push [remote] [branch]
+
+```
+
+**Git global setup**
+
+```
+git config --global user.name "Hans Müller"
+git config --global user.email "hans.mueller@test.com"
 ```
 
 **Switch origin (push an already version controlled repo to another origin)**
@@ -19,13 +27,6 @@ git remote rename origin old-origin
 git remote add origin http://newtarget.git
 git push -u origin --all
 git push -u origin --tags
-```
-
-**Git global setup**
-
-```
-git config --global user.name "Hans Müller"
-git config --global user.email "hans.mueller@test.com"
 ```
 
 **Create a new repository**
@@ -39,7 +40,9 @@ git commit -m "add README"
 git push -u origin master
 ```
 
-**Existing folder**
+**Add existing folder to new repository**
+
+**Works only, if target repo is completely new and empty --> no readme.md, etc.**
 
 ```
 cd existing_folder
@@ -48,16 +51,6 @@ git remote add origin http://gitserver/Iot.Lua.git
 git add .
 git commit -m "Initial commit"
 git push -u origin master
-```
-
-**Existing Git repository**
-
-```
-cd existing_repo
-git remote rename origin old-origin
-git remote add origin http://gitserver/Iot.Lua.git
-git push -u origin --all
-git push -u origin --tags
 ```
 
 **Ungit**
