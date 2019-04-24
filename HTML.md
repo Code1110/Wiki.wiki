@@ -11,6 +11,7 @@
 * https://www.w3schools.com
 * https://cloudfour.com/thinks/autofill-what-web-devs-should-know-but-dont/
 * https://html.spec.whatwg.org/multipage/forms.html#autofill
+* https://bootsnipp.com/forms
 
 ## Base HTML5 <a name="base"/>
 
