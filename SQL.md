@@ -6,6 +6,7 @@
 * [Transaktionslog leeren](#translog)
 * [Get all fields from all tables](#allfieldsfromtables)
 * [Find Overlapping (Conflicting) Date Ranges](#conflictingRanges)
+* [SELECT for JSON](#selectforjson)
 
 ##  Working with dates<a name="workwithdates"/>
 There is no TO_DATE() function in SQL Server. Equivalent functions are CAST() and CONVERT(). 
@@ -174,3 +175,11 @@ SELECT * FROM <table> WHERE @d2 <  start_date OR  end_date <  @d1
 SELECT * FROM <table> WHERE @d2 >= start_date AND end_date >= @d1
 ```
 http://salman-w.blogspot.ch/2012/06/sql-query-overlapping-date-ranges.html
+
+## SELECT for JSON<a name="selectforjson"/>
+```sql
+  SELECT *
+  FROM myTable
+  WHERE myId=196563
+  FOR JSON AUTO
+```
