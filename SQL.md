@@ -44,6 +44,9 @@ Format a date:
 ```sql
 SELECT CONVERT(VARCHAR(20),GETDATE(),104)
 -- Returns: 13.01.2015
+
+SELECT CONVERT(VARCHAR(20),GETDATE(),108)
+-- Returns: 07:06:00
 ```
 
 Only select specific part of a date:
