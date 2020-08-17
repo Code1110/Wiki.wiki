@@ -121,3 +121,6 @@ update-database
 ```
 get-help entityFramework
 ```
+
+5. Unapply Migrations
+* https://stackoverflow.com/a/55323154/5016720
