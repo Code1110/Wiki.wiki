@@ -7,6 +7,7 @@
 * [and or](#andor)
 * [SNTP](#sntp)
 * [Round Number](#round)
+* [Strings](#strings)
 
 ## GPIO<a name="gpio"></a>
 
@@ -182,4 +183,20 @@ local d = string.format("%02d.%02d.%04d %02d:%02d:%02d", tm.day, tm.mon, tm.year
 
 ```lua
 =string.format("%.1f", 12.99894)
+```
+
+## Strings<a name="strings"></a>
+
+* http://lua-users.org/wiki/StringLibraryTutorial
+
+```lua
+=string.byte("A")
+65
+
+=string.char(65)
+"A"
+
+=tonumber("2")
+2
+
 ```
