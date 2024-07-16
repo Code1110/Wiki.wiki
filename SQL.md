@@ -56,6 +56,11 @@ select DATEPART(m, '2015-01-13')  -- 01
 select DATEPART(d, '2015-01-13')  -- 13
 ```
 
+Convert to a date:
+```sql
+SELECT CONVERT(DATETIME, CONVERT(VARCHAR(20), 20240412, 112), 112)
+```
+
 ## Data manipulation<a name="dataman"/>
 An example:
 ```sql
